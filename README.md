@@ -43,6 +43,13 @@ put(4, D)   # key 2 is least recently used → evict it
 LRU Cache is centered around choosing the right data structures and internal abstractions to achieve the required functionality and performance.
 
 1. Fast Lookup [O(1)]: **HashMap** since it provides O(1) average-case lookup and update.
-2. Fast Ordering: **Doubly Linked List** since it allows fast removal and insertion of nodes from any position.
+2. Fast Ordering: **DoublyLinkedList** since it allows fast removal and insertion of nodes from any position.
+3. Maintaining postion: **Node** since it allows to keep a track of entries.
+4. The main class: **LRUCache** having `get` and `put` methods.
 
-Combine a hash map (for O(1) lookup) with a doubly linked list (to track usage order: head = most recently used, tail = least recently used).
+Combine a hash map (for O(1) lookup) with a doubly linked list (to track usage order: head = most recently used, tail = least recently used). Therefore, we have 4 core entities:
+
+- **HashMap**
+- **DoublyLinkedList**
+- **Node**
+- **LRUCache**
