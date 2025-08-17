@@ -37,3 +37,12 @@ put(4, D)   # key 2 is least recently used → evict it
 2. The implementation must be thread safe for use in concurrent environments.
 3. The design should follow object oriented principles with clean separation of responsibilities.
 4. The internal data structures should be optimized for speed and space within the defined constraints.
+
+## Core Entities
+
+LRU Cache is centered around choosing the right data structures and internal abstractions to achieve the required functionality and performance.
+
+1. Fast Lookup [O(1)]: **HashMap** since it provides O(1) average-case lookup and update.
+2. Fast Ordering: **Doubly Linked List** since it allows fast removal and insertion of nodes from any position.
+
+Combine a hash map (for O(1) lookup) with a doubly linked list (to track usage order: head = most recently used, tail = least recently used).
