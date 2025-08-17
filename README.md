@@ -30,3 +30,10 @@ put(4, D)   # key 2 is least recently used → evict it
 3. If capacity exceeded, evict least recently used item.
 4. Both `get` and `put` update recency of the item.
 5. Keys and values are generic (`<K, V>`), keys must be hashable.
+
+### Non Functional Requirements
+
+1. Both `get` and `put` operations must run in `O(1)` time on average.
+2. The implementation must be thread safe for use in concurrent environments.
+3. The design should follow object oriented principles with clean separation of responsibilities.
+4. The internal data structures should be optimized for speed and space within the defined constraints.
