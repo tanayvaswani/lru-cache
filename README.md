@@ -13,3 +13,12 @@ put(3, C)   # cache state: {1:A, 2:B, 3:C}
 get(1)      # cache state: {2:B, 3:C, 1:A} | access key 1 → makes it most recently used
 put(4, D)   # key 2 is least recently used → evict it
 ```
+
+## Basic Requirements
+
+1. The cache should be generic and support any type of key-value pair, as long as keys are hashable.
+2. Supported operations: `get` and `put`.
+3. If the key is not found in the cache: return `null` or `-1`.
+4. An update through `put` should count as usage.
+5. It must be thread-safe (used in a multi-threaded server environment).
+6. Both `get` and `put` operations must run in `O(1)` time on average.
