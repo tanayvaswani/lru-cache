@@ -1,4 +1,4 @@
-# Desiging LRU Cache in Python
+# Desiging LRU Cache (Least Recently Used Cache) in Python
 
 LRU stands for Least Recently Used. LRU Cache is a type of cache replacement policy that evicts the least recently accessed item when the cache reaches its capacity.
 
@@ -53,3 +53,51 @@ Combine a hash map (for O(1) lookup) with a doubly linked list (to track usage o
 - **DoublyLinkedList**
 - **Node**
 - **LRUCache**
+
+### Node<K, V>
+
+**Attributes:**
+
+- `key: K` — unique, hashable identifier for the cache entry
+- `value: V` — data or value associated with the key
+- `prev: Node<K, V>` — pointer to the previous node in the doubly linked list
+- `next: Node<K, V>` — pointer to the next node in the doubly linked list
+
+**Responsibility:**
+
+Holds a key-value pair and provides links to neighboring nodes, for updates and reordering within the doubly linked list.
+
+### DoublyLinkedList<K, V>
+
+**Attributes:**
+
+- `head: Node<K, V>` — head node
+- `tail: Node<K, V>` — tail node
+
+**Methods:**
+
+- `addToFront(Node<K, V> node)` — adds a node after the head
+- `removeNode(Node<K, V> node)` — detaches a node from its position
+- `moveToFront(Node<K, V> node)` — removes and re-adds a node to the front
+- `removeTail(): Node<K, V>` — removes and returns the least recently used node
+
+**Responsibility:**
+
+For tracking the order of cache usage and enabling constant-time (O(1)) insertion, deletion, and reordering of nodes.
+
+### LRUCache<K, V>
+
+**Attributes:**
+
+- `capacity: int` — maximum number of entries allowed in the cache
+- `map: Map<K, Node<K, V>>` — maps keys to their list nodes
+- `dll: DoublyLinkedList<K, V>` — maintains the recency order of nodes
+
+**Methods:**
+
+- `get(K key): V value` — retrieves the value for the given key if present, and marks it as most recently used
+- `put(K key, V value): void` — inserts or updates the value for the given key, and handles eviction (if necessary)
+
+**Responsibility:**
+
+Manages cache functionality by handling lookups, insertions, evictions, and maintaining the order of usage for access and updates.
