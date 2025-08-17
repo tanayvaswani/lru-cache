@@ -76,10 +76,10 @@ Holds a key-value pair and provides links to neighboring nodes, for updates and 
 
 **Methods:**
 
-- `addToFront(Node<K, V> node)` — adds a node after the head
-- `removeNode(Node<K, V> node)` — detaches a node from its position
-- `moveToFront(Node<K, V> node)` — removes and re-adds a node to the front
-- `removeTail(): Node<K, V>` — removes and returns the least recently used node
+- `add_first(Node<K, V> node)` — adds a node after the head
+- `remove(Node<K, V> node)` — detaches a node from its position
+- `move_to_front(Node<K, V> node)` — removes and re-adds a node to the front
+- `remove_last(): Node<K, V>` — removes and returns the least recently used node
 
 **Responsibility:**
 
@@ -97,6 +97,7 @@ For tracking the order of cache usage and enabling constant-time (O(1)) insertio
 
 - `get(K key): V value` — retrieves the value for the given key if present, and marks it as most recently used
 - `put(K key, V value): void` — inserts or updates the value for the given key, and handles eviction (if necessary)
+- `current_state(): Dict[K, V]` — returns a dictionary representing the current records in the cache
 
 **Responsibility:**
 
