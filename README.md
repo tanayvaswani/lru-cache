@@ -1,0 +1,5 @@
+# Desiging LRU Cache in Python
+
+LRU stands for Least Recently Used. LRU Cache is a type of cache replacement policy that evicts the least recently accessed item when the cache reaches its capacity.
+
+> “If you haven’t used something for a while, you probably won’t need it soon.”
