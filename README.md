@@ -22,3 +22,11 @@ put(4, D)   # key 2 is least recently used → evict it
 4. An update through `put` should count as usage.
 5. It must be thread-safe (used in a multi-threaded server environment).
 6. Both `get` and `put` operations must run in `O(1)` time on average.
+
+### Functional Requirements
+
+1. Support `get(key)`: returns value if key exists, else returns `null` or `-1`.
+2. Support `put(key, value)`: inserts or updates key-value pair.
+3. If capacity exceeded, evict least recently used item.
+4. Both `get` and `put` update recency of the item.
+5. Keys and values are generic (`<K, V>`), keys must be hashable.
